@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampaignCraft — Landing Page Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-gray { background: #334155; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .main { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 320px; background: #fff; padding: 20px; border-right: 1px solid #cbd5e1; overflow-y: auto; }
+    .sidebar h3 { margin-bottom: 10px; font-size: 16px; }
+    .comp-btn { width: 100%; padding: 10px; margin-bottom: 8px; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; }
+    .comp-btn:hover { background: #eff6ff; border-color: #2563eb; }
+    label { display: block; margin-top: 12px; font-size: 13px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .preview { flex: 1; padding: 20px; overflow-y: auto; display: flex; justify-content: center; }
+    .canvas { width: 100%; max-width: 900px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; min-height: 450px; }
+    .canvas.mobile { max-width: 375px; }
+    .block { cursor: pointer; border: 2px solid transparent; }
+    .block.active { border-color: #2563eb; }
+    .hero { padding: 50px 24px; text-align: center; color: #fff; }
+    .hero h2 { font-size: 28px; margin-bottom: 10px; }
+    .hero p { margin-bottom: 18px; }
+    .hero span { background: #fff; color: #0f172a; padding: 10px 20px; border-radius: 5px; font-weight: bold; display: inline-block; }
+    .offers { padding: 40px 24px; text-align: center; background: #f8fafc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 20px; }
+    .card { background: #fff; padding: 18px; border: 1px solid #e2e8f0; border-radius: 6px; }
+    .lead { padding: 40px 24px; text-align: center; }
+    .lead input { width: 220px; margin-right: 6px; }
+    .footer { padding: 20px; text-align: center; color: #fff; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h2>CampaignCraft Studio</h2>
+    <div>
+      <button class="btn btn-gray" onclick="setView('desktop')">Desktop</button>
+      <button class="btn btn-gray" onclick="setView('mobile')">Mobile</button>
+      <button class="btn btn-blue" onclick="exportPage()">Export HTML</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="sidebar">
+      <h3>1. Add Sections</h3>
+      <button class="comp-btn" onclick="addBlock('hero')">+ Hero Banner</button>
+      <button class="comp-btn" onclick="addBlock('offers')">+ 3-Column Offer Grid</button>
+      <button class="comp-btn" onclick="addBlock('lead')">+ Lead Capture Form</button>
+      <button class="comp-btn" onclick="addBlock('footer')">+ Campaign Footer</button>
+
+      <h3 style="margin-top: 20px;">2. Edit Selected Section</h3>
+      <label>Heading <input type="text" id="titleInp" oninput="updateBlock()" /></label>
+      <label>Description <textarea id="descInp" rows="3" oninput="updateBlock()"></textarea></label>
+      <label>Button Text <input type="text" id="btnInp" oninput="updateBlock()" /></label>
+      <label>Theme Color <input type="color" id="colorInp" oninput="updateBlock()" /></label>
+      <button class="btn btn-red" style="width:100%; margin-top:14px;" onclick="deleteBlock()">Delete Section</button>
+    </div>
+    <div class="preview">
+      <div id="canvas" class="canvas"></div>
+    </div>
+  </div>
+
+  <script>
+    let blocks = [
+      { id: 1, type: 'hero', title: 'Launch Your Digital Campaign', desc: 'Build responsive landing pages with modular web components.', btn: 'Get Started', color: '#2563eb' },
+      { id: 2, type: 'offers', title: 'Key Campaign Highlights', desc: 'Designed for fast marketing deployment.', btn: 'Learn More', color: '#0f172a' }
+    ];
+    let selectedId = 1;
+
+    function render() {
+      const canvas = document.getElementById('canvas');
+      canvas.innerHTML = '';
+      blocks.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'block' + (b.id === selectedId ? ' active' : '');
+        div.onclick = () => { selectedId = b.id; render(); };
+        if (b.type === 'hero') {
+          div.innerHTML = `<div class="hero" style="background:${b.color}"><h2>${b.title}</h2><p>${b.desc}</p><span>${b.btn}</span></div>`;
+        } else if (b.type === 'offers') {
+          div.innerHTML = `<div class="offers"><h2 style="color:${b.color}">${b.title}</h2><p>${b.desc}</p><div class="grid"><div class="card"><h4>Fast Setup</h4><p>Reusable web blocks</p></div><div class="card"><h4>Responsive</h4><p>Mobile & Desktop ready</p></div><div class="card"><h4>Clean Code</h4><p>Export HTML anytime</p></div></div></div>`;
+        } else if (b.type === 'lead') {
+          div.innerHTML = `<div class="lead"><h2>${b.title}</h2><p>${b.desc}</p><input placeholder="Enter email..." /><button class="btn" style="background:${b.color};color:#fff">${b.btn}</button></div>`;
+        } else if (b.type === 'footer') {
+          div.innerHTML = `<div class="footer" style="background:${b.color}">${b.title} — ${b.desc}</div>`;
+        }
+        canvas.appendChild(div);
+      });
+      const sel = blocks.find(b => b.id === selectedId);
+      if (sel) {
+        document.getElementById('titleInp').value = sel.title;
+        document.getElementById('descInp').value = sel.desc;
+        document.getElementById('btnInp').value = sel.btn;
+        document.getElementById('colorInp').value = sel.color;
+      }
+    }
+
+    function addBlock(type) {
+      const id = Date.now();
+      blocks.push({ id, type, title: 'New Campaign Section', desc: 'Customize this text from the left panel.', btn: 'Click Here', color: '#1d4ed8' });
+      selectedId = id;
+      render();
+    }
+
+    function updateBlock() {
+      const sel = blocks.find(b => b.id === selectedId);
+      if (!sel) return;
+      sel.title = document.getElementById('titleInp').value;
+      sel.desc = document.getElementById('descInp').value;
+      sel.btn = document.getElementById('btnInp').value;
+      sel.color = document.getElementById('colorInp').value;
+      render();
+    }
+
+    function deleteBlock() {
+      blocks = blocks.filter(b => b.id !== selectedId);
+      selectedId = blocks.length ? blocks[0].id : null;
+      render();
+    }
+
+    function setView(mode) {
+      document.getElementById('canvas').className = mode === 'mobile' ? 'canvas mobile' : 'canvas';
+    }
+
+    function exportPage() {
+      const content = document.getElementById('canvas').innerHTML;
+      const blob = new Blob([`<html><body>${content}</body></html>`], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'landing-page.html';
+      a.click();
+    }
+
+    render();
+  </script>
+</body>
+</html>
