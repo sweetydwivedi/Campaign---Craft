@@ -3,74 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampaignCraft — Landing Page Studio</title>
+  <title>CampaignCraft Pro — Modular Landing Page Studio</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f1f5f9; color: #1e293b; display: flex; flex-direction: column; height: 100vh; }
-    .topbar { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .btn { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-gray { background: #334155; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; }
+    :root {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --card-bg: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --panel: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --card-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; transition: 0.2s; }
+
+    /* Top Navbar */
+    .topbar {
+      background: #0f172a; color: #fff; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .badge { background: #2563eb; font-size: 11px; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.5px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      padding: 7px 12px; border: none; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 13px; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-dark:hover { background: #475569; }
+    .btn-dark.active-mode { background: #2563eb; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--card-bg); }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+
+    /* Main Workspace */
     .main { display: flex; flex: 1; overflow: hidden; }
-    .sidebar { width: 320px; background: #fff; padding: 20px; border-right: 1px solid #cbd5e1; overflow-y: auto; }
-    .sidebar h3 { margin-bottom: 10px; font-size: 16px; }
-    .comp-btn { width: 100%; padding: 10px; margin-bottom: 8px; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; }
-    .comp-btn:hover { background: #eff6ff; border-color: #2563eb; }
-    label { display: block; margin-top: 12px; font-size: 13px; font-weight: bold; }
-    input, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
-    .preview { flex: 1; padding: 20px; overflow-y: auto; display: flex; justify-content: center; }
-    .canvas { width: 100%; max-width: 900px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; min-height: 450px; }
-    .canvas.mobile { max-width: 375px; }
-    .block { cursor: pointer; border: 2px solid transparent; }
+    .sidebar {
+      width: 340px; background: var(--panel); padding: 18px;
+      border-right: 1px solid var(--border); overflow-y: auto;
+    }
+    .section-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--muted); font-weight: 700; margin: 16px 0 8px;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .template-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .tpl-btn {
+      padding: 9px 12px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); text-align: left; cursor: pointer;
+      font-size: 13px; font-weight: 600; display: flex; justify-content: space-between;
+    }
+    .tpl-btn:hover { border-color: var(--primary); }
+
+    .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .comp-btn {
+      padding: 9px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); text-align: center; cursor: pointer;
+      font-size: 12px; font-weight: 600;
+    }
+    .comp-btn:hover { border-color: var(--primary); background: rgba(37, 99, 235, 0.08); }
+
+    label { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    input[type="text"], textarea {
+      width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid var(--border);
+      border-radius: 6px; background: var(--card-bg); color: var(--text); font-size: 13px;
+    }
+    input[type="color"] {
+      width: 100%; height: 36px; margin-top: 4px; border: 1px solid var(--border);
+      border-radius: 6px; cursor: pointer; background: var(--card-bg);
+    }
+
+    .control-row { display: flex; gap: 6px; margin-top: 12px; }
+    .control-row .btn { flex: 1; justify-content: center; }
+
+    /* Canvas Preview Area */
+    .preview-area { flex: 1; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+    .status-bar {
+      width: 100%; max-width: 920px; display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-bottom: 10px;
+    }
+    .canvas {
+      width: 100%; max-width: 920px; background: #ffffff; color: #0f172a;
+      border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      overflow: hidden; min-height: 500px; transition: max-width 0.25s ease;
+    }
+    .canvas.mobile { max-width: 390px; }
+
+    /* Rendered Blocks */
+    .block { position: relative; cursor: pointer; border: 2px solid transparent; transition: 0.15s; }
+    .block:hover { border-color: #93c5fd; }
     .block.active { border-color: #2563eb; }
-    .hero { padding: 50px 24px; text-align: center; color: #fff; }
-    .hero h2 { font-size: 28px; margin-bottom: 10px; }
-    .hero p { margin-bottom: 18px; }
-    .hero span { background: #fff; color: #0f172a; padding: 10px 20px; border-radius: 5px; font-weight: bold; display: inline-block; }
-    .offers { padding: 40px 24px; text-align: center; background: #f8fafc; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 20px; }
-    .card { background: #fff; padding: 18px; border: 1px solid #e2e8f0; border-radius: 6px; }
-    .lead { padding: 40px 24px; text-align: center; }
-    .lead input { width: 220px; margin-right: 6px; }
-    .footer { padding: 20px; text-align: center; color: #fff; font-size: 14px; }
+    .block-tag {
+      position: absolute; top: 8px; right: 8px; background: #2563eb; color: #fff;
+      font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; display: none;
+    }
+    .block.active .block-tag { display: block; }
+
+    .hero { padding: 64px 28px; text-align: center; color: #fff; }
+    .hero h1 { font-size: 32px; margin-bottom: 12px; line-height: 1.2; }
+    .hero p { font-size: 16px; max-width: 600px; margin: 0 auto 22px; opacity: 0.92; }
+    .hero .cta { background: #fff; color: #0f172a; padding: 11px 24px; border-radius: 6px; font-weight: 700; display: inline-block; }
+
+    .offers { padding: 48px 28px; text-align: center; background: #f8fafc; }
+    .offers h2 { font-size: 26px; margin-bottom: 8px; }
+    .offers p.sub { color: #475569; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card { background: #fff; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; text-align: left; }
+    .card h4 { margin-bottom: 6px; font-size: 16px; }
+    .card p { font-size: 13px; color: #64748b; }
+
+    .lead { padding: 48px 28px; text-align: center; background: #ffffff; }
+    .lead h2 { font-size: 24px; margin-bottom: 8px; }
+    .lead p { color: #64748b; margin-bottom: 18px; }
+    .lead-form { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .lead-form input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; width: 240px; }
+    .lead-form span { padding: 10px 20px; border-radius: 6px; color: #fff; font-weight: 600; }
+
+    .footer { padding: 24px; text-align: center; color: #fff; font-size: 13px; }
+
+    /* Code Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75);
+      align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--panel); color: var(--text); width: 100%; max-width: 720px;
+      border-radius: 10px; padding: 20px; border: 1px solid var(--border);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px;
+      max-height: 360px; overflow: auto; font-size: 12px; line-height: 1.5;
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <h2>CampaignCraft Studio</h2>
-    <div>
-      <button class="btn btn-gray" onclick="setView('desktop')">Desktop</button>
-      <button class="btn btn-gray" onclick="setView('mobile')">Mobile</button>
-      <button class="btn btn-blue" onclick="exportPage()">Export HTML</button>
+    <div class="brand">
+      CampaignCraft <span class="badge">PRO STUDIO</span>
+    </div>
+    <div class="toolbar">
+      <button id="btnDesktop" class="btn btn-dark active-mode" onclick="setView('desktop')">Desktop</button>
+      <button id="btnMobile" class="btn btn-dark" onclick="setView('mobile')">Mobile</button>
+      <button class="btn btn-dark" onclick="toggleTheme()">Theme</button>
+      <button class="btn btn-dark" onclick="openCodeModal()">View Code</button>
+      <button class="btn btn-primary" onclick="exportPage()">Export HTML</button>
     </div>
   </div>
+
   <div class="main">
     <div class="sidebar">
-      <h3>1. Add Sections</h3>
-      <button class="comp-btn" onclick="addBlock('hero')">+ Hero Banner</button>
-      <button class="comp-btn" onclick="addBlock('offers')">+ 3-Column Offer Grid</button>
-      <button class="comp-btn" onclick="addBlock('lead')">+ Lead Capture Form</button>
-      <button class="comp-btn" onclick="addBlock('footer')">+ Campaign Footer</button>
+      <div class="section-title">1. Quick-Start Templates</div>
+      <div class="template-grid">
+        <button class="tpl-btn" onclick="loadTemplate('saas')"><span>SaaS Product Launch</span> <span>Load</span></button>
+        <button class="tpl-btn" onclick="loadTemplate('event')"><span>Tech Conference & Event</span> <span>Load</span></button>
+        <button class="tpl-btn" onclick="loadTemplate('ecommerce')"><span>E-Commerce Flash Sale</span> <span>Load</span></button>
+      </div>
 
-      <h3 style="margin-top: 20px;">2. Edit Selected Section</h3>
+      <div class="section-title">2. Add Modular Sections</div>
+      <div class="comp-grid">
+        <button class="comp-btn" onclick="addBlock('hero')">+ Hero Banner</button>
+        <button class="comp-btn" onclick="addBlock('offers')">+ Feature Grid</button>
+        <button class="comp-btn" onclick="addBlock('lead')">+ Lead Form</button>
+        <button class="comp-btn" onclick="addBlock('footer')">+ Footer</button>
+      </div>
+
+      <div class="section-title">3. Edit Selected Block</div>
       <label>Heading <input type="text" id="titleInp" oninput="updateBlock()" /></label>
-      <label>Description <textarea id="descInp" rows="3" oninput="updateBlock()"></textarea></label>
-      <label>Button Text <input type="text" id="btnInp" oninput="updateBlock()" /></label>
-      <label>Theme Color <input type="color" id="colorInp" oninput="updateBlock()" /></label>
-      <button class="btn btn-red" style="width:100%; margin-top:14px;" onclick="deleteBlock()">Delete Section</button>
+      <label>Description <textarea id="descInp" rows="2" oninput="updateBlock()"></textarea></label>
+      <label>Button / Label Text <input type="text" id="btnInp" oninput="updateBlock()" /></label>
+      <label>Accent Color <input type="color" id="colorInp" oninput="updateBlock()" /></label>
+
+      <div class="control-row">
+        <button class="btn btn-outline" onclick="moveBlock(-1)">Move Up</button>
+        <button class="btn btn-outline" onclick="moveBlock(1)">Move Down</button>
+      </div>
+      <div class="control-row">
+        <button class="btn btn-danger" onclick="deleteBlock()">Delete Block</button>
+        <button class="btn btn-outline" onclick="resetStudio()">Reset</button>
+      </div>
     </div>
-    <div class="preview">
+
+    <div class="preview-area">
+      <div class="status-bar">
+        <span>Click any section below to customize properties</span>
+        <span id="saveStatus">Auto-saved locally</span>
+      </div>
       <div id="canvas" class="canvas"></div>
     </div>
   </div>
 
+  <!-- Live Code Preview Modal -->
+  <div id="codeModal" class="modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Generated Production HTML</h3>
+        <div>
+          <button class="btn btn-primary" onclick="copyGeneratedCode()">Copy HTML</button>
+          <button class="btn btn-outline" onclick="closeCodeModal()">Close</button>
+        </div>
+      </div>
+      <pre id="codeOutput"></pre>
+    </div>
+  </div>
+
   <script>
-    let blocks = [
-      { id: 1, type: 'hero', title: 'Launch Your Digital Campaign', desc: 'Build responsive landing pages with modular web components.', btn: 'Get Started', color: '#2563eb' },
-      { id: 2, type: 'offers', title: 'Key Campaign Highlights', desc: 'Designed for fast marketing deployment.', btn: 'Learn More', color: '#0f172a' }
-    ];
-    let selectedId = 1;
+    const TEMPLATES = {
+      saas: [
+        { id: 1, type: 'hero', title: 'Ship Faster with CloudFlow AI', desc: 'Automate deployments, monitor APIs, and scale your engineering workflow effortlessly.', btn: 'Start Free Trial', color: '#2563eb' },
+        { id: 2, type: 'offers', title: 'Built for Modern Teams', desc: 'Everything you need to launch reliable web applications.', btn: 'Explore', color: '#0f172a' },
+        { id: 3, type: 'lead', title: 'Get Early Access', desc: 'Join 5,000+ developers building on CloudFlow.', btn: 'Request Invite', color: '#2563eb' },
+        { id: 4, type: 'footer', title: 'CloudFlow Inc.', desc: '© 2026 All rights reserved.', btn: '', color: '#0f172a' }
+      ],
+      event: [
+        { id: 11, type: 'hero', title: 'DevSummit India 2026', desc: 'Two days of live coding, AI workshops, and full-stack architecture talks.', btn: 'Reserve Seat', color: '#7c3aed' },
+        { id: 12, type: 'offers', title: 'Conference Tracks', desc: 'Curated sessions for students and software engineers.', btn: 'Schedule', color: '#4c1d95' },
+        { id: 13, type: 'lead', title: 'Register for Free Pass', desc: 'Limited seats available for in-person & virtual attendees.', btn: 'Register Now', color: '#7c3aed' }
+      ],
+      ecommerce: [
+        { id: 21, type: 'hero', title: 'End of Season Tech Sale — Flat 40% Off', desc: 'Upgrade your workspace with mechanical keyboards, monitors, and accessories.', btn: 'Shop Deals', color: '#dc2626' },
+        { id: 22, type: 'offers', title: 'Why Shop With Us', desc: 'Fast shipping, easy returns, and verified warranty.', btn: 'View All', color: '#991b1b' },
+        { id: 23, type: 'footer', title: 'TechStore India', desc: 'Free delivery on orders above ₹999.', btn: '', color: '#1e293b' }
+      ]
+    };
+
+    let blocks = JSON.parse(localStorage.getItem('campaignCraftBlocks')) || JSON.parse(JSON.stringify(TEMPLATES.saas));
+    let selectedId = blocks.length ? blocks[0].id : null;
+
+    function saveState() {
+      localStorage.setItem('campaignCraftBlocks', JSON.stringify(blocks));
+      const status = document.getElementById('saveStatus');
+      status.textContent = 'Saved just now';
+      setTimeout(() => { status.textContent = 'Auto-saved locally'; }, 1500);
+    }
 
     function render() {
       const canvas = document.getElementById('canvas');
@@ -79,17 +260,21 @@
         const div = document.createElement('div');
         div.className = 'block' + (b.id === selectedId ? ' active' : '');
         div.onclick = () => { selectedId = b.id; render(); };
+
+        let inner = `<span class="block-tag">${b.type.toUpperCase()}</span>`;
         if (b.type === 'hero') {
-          div.innerHTML = `<div class="hero" style="background:${b.color}"><h2>${b.title}</h2><p>${b.desc}</p><span>${b.btn}</span></div>`;
+          inner += `<div class="hero" style="background:${b.color}"><h1>${b.title}</h1><p>${b.desc}</p><span class="cta">${b.btn}</span></div>`;
         } else if (b.type === 'offers') {
-          div.innerHTML = `<div class="offers"><h2 style="color:${b.color}">${b.title}</h2><p>${b.desc}</p><div class="grid"><div class="card"><h4>Fast Setup</h4><p>Reusable web blocks</p></div><div class="card"><h4>Responsive</h4><p>Mobile & Desktop ready</p></div><div class="card"><h4>Clean Code</h4><p>Export HTML anytime</p></div></div></div>`;
+          inner += `<div class="offers"><h2 style="color:${b.color}">${b.title}</h2><p class="sub">${b.desc}</p><div class="grid"><div class="card"><h4>Modular Architecture</h4><p>Reusable sections built for rapid campaign deployment.</p></div><div class="card"><h4>Responsive Ready</h4><p>Optimized seamlessly across mobile and desktop screens.</p></div><div class="card"><h4>Clean Export</h4><p>Generate standalone HTML/CSS with a single click.</p></div></div></div>`;
         } else if (b.type === 'lead') {
-          div.innerHTML = `<div class="lead"><h2>${b.title}</h2><p>${b.desc}</p><input placeholder="Enter email..." /><button class="btn" style="background:${b.color};color:#fff">${b.btn}</button></div>`;
+          inner += `<div class="lead"><h2>${b.title}</h2><p>${b.desc}</p><div class="lead-form"><input placeholder="Enter your work email..." /><span style="background:${b.color}">${b.btn}</span></div></div>`;
         } else if (b.type === 'footer') {
-          div.innerHTML = `<div class="footer" style="background:${b.color}">${b.title} — ${b.desc}</div>`;
+          inner += `<div class="footer" style="background:${b.color}"><strong>${b.title}</strong> — ${b.desc}</div>`;
         }
+        div.innerHTML = inner;
         canvas.appendChild(div);
       });
+
       const sel = blocks.find(b => b.id === selectedId);
       if (sel) {
         document.getElementById('titleInp').value = sel.title;
@@ -97,11 +282,24 @@
         document.getElementById('btnInp').value = sel.btn;
         document.getElementById('colorInp').value = sel.color;
       }
+      saveState();
+    }
+
+    function loadTemplate(key) {
+      blocks = JSON.parse(JSON.stringify(TEMPLATES[key]));
+      selectedId = blocks[0].id;
+      render();
     }
 
     function addBlock(type) {
       const id = Date.now();
-      blocks.push({ id, type, title: 'New Campaign Section', desc: 'Customize this text from the left panel.', btn: 'Click Here', color: '#1d4ed8' });
+      blocks.push({
+        id, type,
+        title: 'New Campaign Section',
+        desc: 'Edit this headline, description, and accent color from the sidebar.',
+        btn: 'Get Started',
+        color: '#2563eb'
+      });
       selectedId = id;
       render();
     }
@@ -116,22 +314,91 @@
       render();
     }
 
+    function moveBlock(dir) {
+      const idx = blocks.findIndex(b => b.id === selectedId);
+      if (idx < 0) return;
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= blocks.length) return;
+      const temp = blocks[idx];
+      blocks[idx] = blocks[newIdx];
+      blocks[newIdx] = temp;
+      render();
+    }
+
     function deleteBlock() {
       blocks = blocks.filter(b => b.id !== selectedId);
       selectedId = blocks.length ? blocks[0].id : null;
       render();
     }
 
+    function resetStudio() {
+      localStorage.removeItem('campaignCraftBlocks');
+      loadTemplate('saas');
+    }
+
     function setView(mode) {
-      document.getElementById('canvas').className = mode === 'mobile' ? 'canvas mobile' : 'canvas';
+      const canvas = document.getElementById('canvas');
+      canvas.className = mode === 'mobile' ? 'canvas mobile' : 'canvas';
+      document.getElementById('btnDesktop').classList.toggle('active-mode', mode === 'desktop');
+      document.getElementById('btnMobile').classList.toggle('active-mode', mode === 'mobile');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function buildFullHTML() {
+      const clone = document.getElementById('canvas').cloneNode(true);
+      clone.querySelectorAll('.block-tag').forEach(el => el.remove());
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generated Landing Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    .hero { padding: 64px 28px; text-align: center; color: #fff; }
+    .hero h1 { font-size: 32px; margin-bottom: 12px; }
+    .hero p { font-size: 16px; max-width: 600px; margin: 0 auto 22px; opacity: 0.92; }
+    .hero .cta { background: #fff; color: #0f172a; padding: 11px 24px; border-radius: 6px; font-weight: 700; display: inline-block; }
+    .offers { padding: 48px 28px; text-align: center; background: #f8fafc; }
+    .offers h2 { font-size: 26px; margin-bottom: 8px; }
+    .offers p.sub { color: #475569; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; max-width: 960px; margin: 0 auto; }
+    .card { background: #fff; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; text-align: left; }
+    .lead { padding: 48px 28px; text-align: center; }
+    .lead-form { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .lead-form input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; width: 240px; }
+    .lead-form span { padding: 10px 20px; border-radius: 6px; color: #fff; font-weight: 600; }
+    .footer { padding: 24px; text-align: center; color: #fff; font-size: 13px; }
+  </style>
+</head>
+<body>
+${clone.innerHTML}
+</body>
+</html>`;
+    }
+
+    function openCodeModal() {
+      document.getElementById('codeOutput').textContent = buildFullHTML();
+      document.getElementById('codeModal').classList.add('open');
+    }
+
+    function closeCodeModal() {
+      document.getElementById('codeModal').classList.remove('open');
+    }
+
+    function copyGeneratedCode() {
+      navigator.clipboard.writeText(buildFullHTML());
+      alert('Generated HTML copied to clipboard!');
     }
 
     function exportPage() {
-      const content = document.getElementById('canvas').innerHTML;
-      const blob = new Blob([`<html><body>${content}</body></html>`], { type: 'text/html' });
+      const blob = new Blob([buildFullHTML()], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'landing-page.html';
+      a.download = 'campaign-landing-page.html';
       a.click();
     }
 
@@ -139,3 +406,6 @@
   </script>
 </body>
 </html>
+
+
+ 
